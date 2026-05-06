@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model FlightSearchCache {
+  id             String   @id @default(cuid())
+  cacheKey       String   @unique
+  flightNumber   String
+  flightDate     String?
+  provider       String   @default("aviationstack")
+  payload        Json
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ProviderRequestLog {
+  id           String   @id @default(cuid())
+  provider     String
+  endpoint     String
+  requestKey   String
+  responseCode Int?
+  success      Boolean  @default(false)
+  message      String?
+  createdAt    DateTime @default(now())
+
+  @@index([provider, createdAt])
+}
+
+model AffiliateClick {
+  id          String   @id @default(cuid())
+  provider    String
+  productType String
+  routeKey    String?
+  targetUrl   String
+  referrer    String?
+  createdAt   DateTime @default(now())
+}
