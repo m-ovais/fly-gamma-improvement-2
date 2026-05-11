@@ -5,7 +5,7 @@ import {
   normalizeFlightDate,
   normalizeFlightNumber,
   serializeFlightSearchPayload,
-} from '@/lib/integrations/aviationstack';
+} from '@/lib/integrations/aerodatabox';
 import {
   getCachedFlightSearch,
   setCachedFlightSearch,
